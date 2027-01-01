@@ -28,7 +28,7 @@ p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highligh
 .due{align-self:stretch;display:flex;align-items:center;gap:8px;background:var(--hi);border-left:2.5px solid var(--ink);padding:0 14px;font-weight:700;font-size:14px;line-height:1.25}
 .due b{font:400 30px/1 Dela;letter-spacing:-.02em}.due span:last-child{font-weight:900}
 </style>
-<header class="bar"><a href="#top"><img src="logo.png" alt="Kotoisa" width="102" height="36"></a>
+<header class="bar"><a href="https://www.kotoisa-npo.org/" target="_blank" rel="noopener" aria-label="Kotoisaの公式サイト（別のタブでひらきます）"><img src="logo.png" alt="Kotoisa" width="102" height="36"></a>
 <div class="due" id="due"></div></header>
 
 <main id="home">
@@ -88,6 +88,24 @@ p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highligh
 <section class="sc" id="all"><div class="wrap"><h2 class="k">10の<wbr>プロジェクトを、<wbr>ぜんぶ見る</h2><p class="k">42ページの<wbr>案を、<wbr>10に<wbr>分けて<wbr>紹介します。</p><div id="tiles"></div></div></section>
 
 <style>
+#gap{background:var(--hi)}#gl,.gl{display:grid;gap:14px;margin-top:26px}
+.gp{border:2.5px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden;position:relative}
+.gp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr 34px;align-items:center;min-height:92px;font:400 20px/1.45 Dela}.gp summary::-webkit-details-marker{display:none}
+.gp summary i{align-self:stretch;display:grid;place-items:center;background:var(--b);color:var(--t);border-right:2.5px solid var(--ink);font:400 38px/1 Dela}
+.gp summary span{padding:12px 8px 12px 14px}.gp summary small{display:block;width:fit-content;font:900 13px/1.5 Zen;background:var(--ink);color:#fff;border-radius:99px;padding:1px 12px;margin-bottom:5px}
+.gp summary::after{content:"";width:12px;height:12px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg);margin-top:-6px}.gp[open] summary::after{transform:rotate(225deg);margin-top:6px}.gp[open] summary{border-bottom:2.5px solid var(--ink)}
+.gb{padding:20px 18px 22px}.gb h4{font:900 16px/1.5 Zen;margin:0}.gb h4+p{margin-top:4px}.gb a.sm{display:inline-block;font-size:15px;padding:6px 0}
+.no{margin:16px 0 0;border:2.5px dashed var(--ink);border-radius:14px;padding:14px 16px;font-weight:700}.no p{font-size:18px;line-height:1.7}
+.gb .q{font:400 21px/1.5 Dela;margin-top:26px}.gb .q+p{font-size:15px;line-height:1.65;margin-top:4px}
+.op{display:grid;gap:8px;margin:12px 0 16px}.op button{min-height:54px;text-align:left;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:9px 14px 9px 46px;font-weight:700;font-size:16px;line-height:1.5;position:relative}
+.op button::before{content:"";position:absolute;left:14px;top:50%;width:19px;height:19px;margin-top:-12px;border:2.5px solid var(--ink);border-radius:5px;background:#fff}.op button[aria-pressed=true]{background:var(--hi);font-weight:900}.op button[aria-pressed=true]::before{background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.gb .pill{width:100%}.gb .pill:disabled{background:#fff;color:#555;border-style:dashed;cursor:default}
+#from{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:12px 16px;margin-top:18px;font-weight:900}
+@media(min-width:800px){#gl{grid-template-columns:1fr 1fr;align-items:start}}
+</style>
+<section class="sc" id="gap"><div class="wrap"><h2 class="k">素案に、<wbr>まだ書かれて<wbr>いないことは？</h2><p>読んで<wbr>みて、<wbr>見つけられなかった<wbr>ことを<wbr>8つ<wbr>集めました。<wbr>気に<wbr>なる<wbr>「？」を<wbr>開いて、<wbr>あなたなら<wbr>どうしてほしいか、<wbr>考えてみてください。</p><div id="gl"></div><p class="pg">Kotoisaが<wbr>素案を<wbr>読んで<wbr>確かめました。<wbr>素案に<wbr>書かれていなくても、<wbr>市で<wbr>話し合われているかもしれません。</p></div></section>
+
+<style>
 #change{background:#2b3fd6;color:#fff}.ch{display:grid;gap:18px;margin:28px 0 0;padding:0;list-style:none}
 .ch li{display:grid;grid-template-columns:1fr;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:16px;overflow:hidden}
 .ch span{padding:12px 18px;font-weight:700;font-size:17px;line-height:1.5}.ch strong{position:relative;padding:18px 18px 16px;background:var(--hi);border-top:2.5px solid var(--ink);font:400 23px/1.45 Dela}
@@ -133,7 +151,7 @@ select,textarea{width:100%;font:500 17px/1.7 -apple-system,"Hiragino Sans","Noto
 <section class="sc" id="write"><div class="wrap"><h2 class="k">思ったことを、<wbr>市にとどける</h2>
 <div id="closed" class="bx" hidden><p style="font-weight:900;font-size:20px">市の<wbr>意見募集は、<wbr>1月11日に<wbr>終わりました。</p><p style="margin-top:10px">と<wbr>どいた<wbr>意見は、<wbr>市が<wbr>検討して、<wbr>市の<wbr>考えと<wbr>一緒に<wbr>公表します。<wbr>くわしくは<wbr>市の<wbr>ページを<wbr>見てください。</p><p style="margin-top:18px"><a class="pill" href="https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/index.html">市のページを見る</a></p></div>
 <div id="open"><p style="margin-top:12px;font-weight:700">むずかしい<wbr>言葉は<wbr>いりません。<wbr>3つ<wbr>答えると、<wbr>送れる<wbr>文に<wbr>なります。<wbr>四日市市に<wbr>住んでいる<wbr>人、<wbr>市内で<wbr>働く<wbr>人、<wbr>市内の<wbr>学校に<wbr>通う<wbr>人が<wbr>出せます。<wbr>市の<wbr>案内に、<wbr>年齢の<wbr>条件は<wbr>書かれていません。</p>
-<div class="bx"><div class="g2"><div>
+<p id="from" role="status" hidden>選んだ<wbr>考えを<wbr>「どうなったらうれしい？」に<wbr>入れました。<wbr>自分の<wbr>言葉に<wbr>直したり、<wbr>理由を<wbr>書きたしたりすると、<wbr>あなたの<wbr>意見に<wbr>なります。</p><div class="bx"><div class="g2"><div>
 <div class="fg"><label for="topic">どれについて？</label><select id="topic"></select></div>
 <fieldset class="fg"><legend>いまの気持ちは？</legend><div class="chips"><label><input type="radio" name="st" id="s1" value="いいと思います。" checked><span>いいと思う</span></label><label><input type="radio" name="st" id="s2" value="心配なことがあります。"><span>心配がある</span></label><label><input type="radio" name="st" id="s3" value="もっとくわしく書いてほしいです。"><span>もっと知りたい</span></label></div></fieldset>
 <div class="fg"><label for="why">そう<wbr>思ったのは、<wbr>どうして？</label><textarea id="why" placeholder="例：うちの子は、休み時間が短くてつかれると言っています。"></textarea></div>
@@ -148,7 +166,7 @@ select,textarea{width:100%;font:500 17px/1.7 -apple-system,"Hiragino Sans","Noto
 <style>
 #talk{background:#23b877}.vs{display:grid;gap:16px;margin:24px 0}.vs div{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:18px 20px}.vs h3{font-size:21px}.vs p{margin-top:6px}.vs strong{display:block;margin-top:8px;font-weight:900}
 @media(min-width:800px){.vs{grid-template-columns:1fr 1fr}}
-footer{background:var(--ink);color:#fff;padding:44px 0 120px}footer a{color:#fff}footer img{background:#fff;border-radius:12px;padding:12px 16px;width:190px;height:auto}footer p{margin-top:16px;max-width:44em}footer ul{margin:18px 0 0;padding:0;list-style:none}footer li a{display:inline-block;padding:9px 0;line-height:1.5}
+footer{background:var(--ink);color:#fff;padding:44px 0 120px}footer a{color:#fff}footer img{background:#fff;border-radius:12px;padding:12px 16px;width:190px;height:auto}footer p{margin-top:16px;max-width:44em}footer ul{margin:18px 0 0;padding:0;list-style:none}footer .fh{font-size:20px;margin-top:28px}.sns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}footer .sns a{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:99px;background:#fff;color:var(--ink);font-weight:900;text-decoration:none}footer .fn{font-size:15px;line-height:1.7}footer li a{display:inline-block;padding:9px 0;line-height:1.5}
 .fab{position:fixed;right:14px;bottom:18px;z-index:60;box-shadow:0 0 0 3px #fff;background:#e6352b}
 </style>
 <section class="sc" id="talk"><div class="wrap"><h2 class="k">ほかの人は、<wbr>どう思っている？</h2><p>Polis<wbr>（ポリス）は、<wbr>短い<wbr>意見に<wbr>「賛成・反対・保留」で<wbr>答える<wbr>話し合いの<wbr>道具です。<wbr>立場の<wbr>ちがう<wbr>人どうしの<wbr>「ここは<wbr>同じ」も<wbr>見えてきます。</p>
@@ -191,8 +209,8 @@ footer{background:var(--ink);color:#fff;padding:44px 0 120px}footer a{color:#fff
 </style>
 <div id="pb"></div>
 </main>
-<footer><div class="wrap"><img src="logo.png" alt="Kotoisa" width="190" height="67"><p><b>NPO法人Kotoisaが<wbr>作成。<wbr>市の<wbr>公式サイトではありません。</b></p><p>わかりやすく<wbr>する<wbr>ために<wbr>言いかえています。<wbr>正確な<wbr>内容は、<wbr>もとの<wbr>資料で<wbr>確かめてください。<wbr>「考える<wbr>ヒント」は<wbr>Kotoisaが<wbr>考えた<wbr>質問です。</p>
-<ul><li><a href="https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/index.html">市の<wbr>意見募集ページ</a></li><li><a href="https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/files/dai5jisoan.pdf">第５次四日市市学校教育ビジョン<wbr>（素案）<wbr>PDF</a></li><li><a href="https://city-yokkaichi-kyouiku.jp/education-in-yokkaichi/dai5jivision/">教育委員会の<wbr>特設サイト<wbr>（アンケート結果など）</a></li><li><a href="https://www.kotoisa-npo.org/">NPO法人Kotoisa</a></li></ul><p>共感を、行動へ。</p></div></footer>
+<footer><div class="wrap"><a href="https://www.kotoisa-npo.org/" target="_blank" rel="noopener" aria-label="Kotoisaの公式サイト（別のタブでひらきます）"><img src="logo.png" alt="Kotoisa" width="190" height="67"></a><p><b>NPO法人Kotoisaが<wbr>作成。<wbr>市の<wbr>公式サイトではありません。</b></p><p>わかりやすく<wbr>する<wbr>ために<wbr>言いかえています。<wbr>正確な<wbr>内容は、<wbr>もとの<wbr>資料で<wbr>確かめてください。<wbr>「考える<wbr>ヒント」と<wbr>「まだ<wbr>書かれていない<wbr>こと」の<wbr>質問や<wbr>選択肢は、<wbr>Kotoisaが<wbr>考えました。</p>
+<ul><li><a href="https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/index.html">市の<wbr>意見募集ページ</a></li><li><a href="https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/files/dai5jisoan.pdf">第５次四日市市学校教育ビジョン<wbr>（素案）<wbr>PDF</a></li><li><a href="https://city-yokkaichi-kyouiku.jp/education-in-yokkaichi/dai5jivision/">教育委員会の<wbr>特設サイト<wbr>（アンケート結果など）</a></li><li><a href="https://www.kotoisa-npo.org/">NPO法人Kotoisa 公式サイト</a></li></ul><h2 class="fh">Kotoisaと<wbr>つながる</h2><div class="sns"><a href="https://www.instagram.com/npo_kotoisa/" target="_blank" rel="noopener">Instagram</a><a href="https://lin.ee/9L03dVc" target="_blank" rel="noopener">公式LINE</a><a href="mailto:info@kotoisa-npo.org">メール</a></div><p class="fn">info@kotoisa-npo.org<br>市への<wbr>意見は、<wbr>Kotoisaでは<wbr>受け付けていません。<a href="#write">市への<wbr>送り方を<wbr>見る</a></p><p>共感を、行動へ。</p></div></footer>
 <a class="pill fab" id="fab" href="#write" hidden>意見を書く</a>
 <style>
 #askb{position:fixed;left:12px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 18px 4px 10px;border:2.5px solid var(--ink);border-radius:99px;background:#fff;font-weight:900;font-size:16px;line-height:1.25;text-align:left;box-shadow:0 0 0 3px #fff}
@@ -284,7 +302,7 @@ const mv=n=>{cur=(cur+n+10)%10;draw()};
 document.querySelector('.who').insertAdjacentHTML('beforeend',W.map((x,i)=>`<button data-w="${i}" aria-pressed="false"><span>${x[0]}</span></button>`).join(''));
 document.querySelector('.who').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=+b.dataset.w;who=who===w?-1:w;
  document.querySelectorAll('.who button').forEach((x,i)=>x.setAttribute('aria-pressed',i===who));
- const f=who<0?[]:W[who][1],o=R.map((_,i)=>(i+8)%10);ord=[...f,...o.filter(i=>!f.includes(i))];cur=0;hint();draw()};
+ const f=who<0?[]:W[who][1],o=R.map((_,i)=>(i+8)%10);ord=[...f,...o.filter(i=>!f.includes(i))];cur=0;hint();gaps();draw()};
 const open=i=>location.hash=SL[i];
 $('pv').onclick=()=>mv(-1);$('nx').onclick=()=>mv(1);$('op').onclick=e=>open(+e.currentTarget.dataset.i);
 let x0=null,mo=0;$('fan').onpointerdown=e=>{x0=e.clientX;mo=0};
@@ -300,6 +318,25 @@ const G=['学び：自分で問い、考え、ともに学ぶ','育ち：安心�
 $('tiles').innerHTML=G.map((g,x)=>`<h3 class="grp">${g}</h3><div class="tiles">${T.map((t,i)=>t.f===x?`<a href="#${SL[i]}" style="--b:${R[i].b};--t:${R[i].w?'#fff':'#151515'}"><b>${t.n}</b>${art(i).replace('class="fr "','').replace(/<rect width="260".*?>/,'')}</a>`:'').join('')}</div>`).join('');
 $('chs').innerHTML=[['設備をそろえる','学校が自分で<wbr>考えて使う'],['課題ごとに取り組む','取り組みを<wbr>つなげて<wbr>力を合わせる'],['教えてもらう学び','自分でつくる<wbr>学び'],['安全・安心を守る','安心して<wbr>挑戦できる'],['地域や会社と連携する','一緒に新しい<wbr>ものをつくる']].map(c=>`<li><span><small>これまで</small>${c[0]}</span><strong class="k"><small>これから</small>${c[1]}</strong></li>`).join('');
 $('bars').innerHTML=[...T].sort((a,b)=>b.v-a.v).map(t=>`<li><div><span>${t.k}</span><span>${t.v}%</span></div><i><i style="width:${t.v}%"></i></i></li>`).join('');
+// まだ書かれていないこと：w=書いてあること pg=素案のページ n=見つけられなかったこと o=意見のたね（賛成・心配の両方を入れる）
+const Q=[
+{"p": [3, 9], "a": "学校の外で学ぶ子のこと", "q": "学校の外で学ぶ子は、<wbr>どうつながる？", "w": "「誰一人取り残されない<wbr>学び」を<wbr>めざすと<wbr>書かれています。<wbr>学校に<wbr>「サポート委員会」を<wbr>つくり、<wbr>専門の<wbr>人や<wbr>関係機関と<wbr>も<wbr>協力します。", "pg": "2、19", "n": "フリースクールなど、<wbr>学校の<wbr>外に<wbr>ある<wbr>学びの<wbr>場の<wbr>こと。<wbr>そこで<wbr>学んだ<wbr>ことを、<wbr>出席や<wbr>成績で<wbr>どう<wbr>あつかうか。", "o": ["フリースクールなども、<wbr>協力する<wbr>相手と<wbr>して<wbr>書いてほしいです。", "学校の<wbr>外で<wbr>学んだ<wbr>ことも、<wbr>学校に<wbr>伝わるように<wbr>してほしいです。", "学校の<wbr>中にも、<wbr>安心していられる<wbr>場所を<wbr>ふやしてほしいです。", "学校に<wbr>行きたくなった<wbr>とき、<wbr>相談しやすくしてほしいです。"]},
+{"p": [3], "a": "相談の記録のあつかい", "q": "相談したことは、<wbr>だれに伝わる？", "w": "相談や<wbr>支援の<wbr>記録を<wbr>まとめて、<wbr>進級や<wbr>進学の<wbr>ときに<wbr>引きつぎます。", "pg": "19", "n": "だれが<wbr>記録を<wbr>見られるか。<wbr>本人や<wbr>保護者が<wbr>中身を<wbr>確かめたり、<wbr>引きつぐか<wbr>どうかを<wbr>話し合ったりできるか。", "o": ["記録を<wbr>見られる<wbr>人を<wbr>決めて、<wbr>知らせてほしいです。", "引きつぐ<wbr>前に、<wbr>本人と<wbr>保護者に<wbr>聞いてほしいです。", "自分の<wbr>記録を<wbr>見て、<wbr>ちがう<wbr>ところは<wbr>直せるように<wbr>してほしいです。", "同じ<wbr>説明を<wbr>何度もしなくていいように、<wbr>しっかり<wbr>引きついで<wbr>ほしいです。"]},
+{"p": [4], "a": "端末のデータの使い方", "q": "端末のデータで、<wbr>何がわかる？", "w": "1人1台の<wbr>端末の<wbr>データを<wbr>使って、<wbr>子どもの<wbr>状態を<wbr>見えるようにします。<wbr>問題が<wbr>起きる<wbr>前に、<wbr>変化に<wbr>気づく<wbr>ためです。", "pg": "21", "n": "どんな<wbr>データを<wbr>使うか。<wbr>だれが<wbr>見るか。<wbr>いつまで<wbr>残すか。", "o": ["だれが<wbr>見るのかを、<wbr>先に<wbr>教えてほしいです。", "答えたくない<wbr>日は、<wbr>答えなくても<wbr>いいように<wbr>してほしいです。", "いつまで<wbr>残すのかを<wbr>決めてほしいです。", "早く<wbr>気づいて<wbr>もらえるように、<wbr>使ってほしいです。"]},
+{"p": [8], "a": "先生の時間のつくり方", "q": "先生の時間は、<wbr>どうやってつくる？", "w": "授業の<wbr>長さや<wbr>担任の<wbr>しくみを<wbr>見直します。<wbr>先生たちも、<wbr>仕事の<wbr>進め方を<wbr>話し合います。<wbr>学校の<wbr>課題に<wbr>合わせて、<wbr>予算や<wbr>人を<wbr>配分する<wbr>ことも<wbr>書かれています。", "pg": "30、35", "n": "どの<wbr>仕事を<wbr>やめるか、<wbr>へらすか。<wbr>先生や<wbr>手伝う<wbr>人を、<wbr>何人ふやすか。", "o": ["へらす仕事を、<wbr>市が<wbr>はっきり<wbr>決めてほしいです。", "先生や、<wbr>学校を<wbr>手伝う<wbr>人を<wbr>ふやしてほしいです。", "やり方は、<wbr>学校ごとに<wbr>決められるように<wbr>してほしいです。", "できた<wbr>時間で、<wbr>子どもの<wbr>話を<wbr>ゆっくり<wbr>聞いてほしいです。"]},
+{"p": [7, 6], "a": "体験する機会のこと", "q": "どの学校でも、<wbr>同じように体験できる？", "w": "会社の<wbr>人の<wbr>授業や<wbr>職場体験、<wbr>自然教室、<wbr>芸術鑑賞などの<wbr>体験を<wbr>大切に<wbr>します。", "pg": "25、28", "n": "学校に<wbr>よって<wbr>大きな<wbr>差が<wbr>出ないように<wbr>する<wbr>方法。<wbr>家庭が<wbr>出す<wbr>お金の<wbr>こと。", "o": ["どの<wbr>学校でも、<wbr>同じ<wbr>くらい<wbr>体験できるように<wbr>してほしいです。", "家庭が<wbr>出す<wbr>お金が<wbr>ふえないように<wbr>してほしいです。", "協力する<wbr>会社を<wbr>選ぶ<wbr>ときの<wbr>ルールを<wbr>決めてほしいです。", "地域に<wbr>合わせて、<wbr>学校ごとに<wbr>ちがう<wbr>体験が<wbr>あってほしいです。"]},
+{"p": [1], "a": "学び方の選び方やコース分け", "q": "学び方を選べたら、<wbr>クラスはどうなる？", "w": "学び方や<wbr>場所を<wbr>自分で<wbr>選び、<wbr>合っていたかを<wbr>ふり返ります。<wbr>「理解度や<wbr>レベルで<wbr>コースを<wbr>分けてほしい」と<wbr>いう<wbr>子どもの<wbr>声ものっています。", "pg": "14〜15", "n": "コースを<wbr>分けるかどうか。<wbr>分けるなら、<wbr>「できる・できない」で<wbr>苦しくならないように<wbr>するく<wbr>ふう。", "o": ["コースは、とちゅうで<wbr>変えられるように<wbr>してほしいです。", "得意・<wbr>不得意で<wbr>上下を<wbr>つけないで<wbr>ほしいです。", "自分の<wbr>ペースで<wbr>進められる<wbr>コースが<wbr>ほしいです。", "みんなで<wbr>一緒に<wbr>学ぶ<wbr>時間も、<wbr>残してほしいです。"]},
+{"p": [2], "a": "「9つの具体的な姿」の中身と使い方", "q": "点数に出ない力を、<wbr>どう見る？", "w": "ねばり強さや<wbr>協調性などの<wbr>力を<wbr>「9つの<wbr>具体的な<wbr>姿」に<wbr>して、<wbr>先生たちで<wbr>共有します。", "pg": "16〜17", "n": "9つの<wbr>中身。<wbr>成績に<wbr>関係するのかどうか。", "o": ["9つの<wbr>中身を、<wbr>子ども<wbr>や<wbr>保護者にも<wbr>見せてほしいです。", "成績には<wbr>使わないで<wbr>ほしいです。", "よい<wbr>ところを、<wbr>言葉で<wbr>伝えてほしいです。", "家で<wbr>できる<wbr>ことも、<wbr>教えてほしいです。"]},
+{"p": [], "a": "子どもの声を聞くしくみ", "q": "子どもの声は、<wbr>これからも届く？", "w": "毎年、<wbr>子どもと<wbr>保護者に<wbr>アンケートを<wbr>します。<wbr>だれが<wbr>答えたかわからないように<wbr>気を<wbr>つけます。<wbr>保護者や<wbr>地域の<wbr>人の<wbr>会議で、<wbr>学校の<wbr>取り組みを<wbr>ふり返ります。", "pg": "34〜36", "n": "ふり返りの<wbr>話し合いに、<wbr>子どもも<wbr>入れるか。<wbr>出した<wbr>意見が<wbr>どうなったかを、<wbr>子どもに<wbr>知らせる<wbr>方法。", "o": ["ふり返りの<wbr>話し合いに、<wbr>子どもも<wbr>入れてほしいです。", "意見が<wbr>どうなったのか、<wbr>教えてほしいです。", "学校に<wbr>来ていない<wbr>子の<wbr>声も、<wbr>聞いてほしいです。", "アンケートの<wbr>ほかにも、<wbr>話せる<wbr>場が<wbr>ほしいです。"]}];
+const QW=[[7,2,5],[1,2,4],[3,6,1],[0,1,2],[0,4,7]]; // 立場ごとに、先に出す問い
+function gap(j,mark){const g=Q[j],c=g.p.length?R[g.p[0]]:{b:'#ff5fa8'};return `<details class="gp" data-g="${j}" style="--b:${c.b};--t:${c.w?'#fff':'#151515'}"><summary><i aria-hidden="true">？</i><span class="k">${mark?'<small>あなたに近い問い</small>':''}${g.q}</span></summary><div class="gb"><h4>書いてあること</h4><p>${g.w}</p>${g.p.length?`<a class="sm" href="soan#${SL[g.p[0]]}" target="_blank" rel="noopener">素案 ${g.pg}ページ（別のタブでひらきます）</a>`:`<a class="sm" href="https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/files/dai5jisoan.pdf" target="_blank" rel="noopener">素案 ${g.pg}ページ（市のPDF）</a>`}<div class="no"><h4>見つけられなかったこと</h4><p>${g.n}</p></div>
+<h3 class="q k">あなたなら、<wbr>どうしてほしい？</h3>${shut()?'':'<p>近いものを選ぶと、意見の文に入ります。いくつでも選べます。</p>'}<div class="op">${g.o.map(x=>`<button aria-pressed="false">${x.replace(/です。$/,'')}</button>`).join('')}</div>${shut()?'':'<button class="pill go2" disabled>選んだ考えで、意見を書く</button>'}</div></details>`}
+function gaps(){const f=who<0?[]:QW[who];$('gl').innerHTML=[...f,...Q.map((_,i)=>i).filter(i=>!f.includes(i))].map(i=>gap(i,f.includes(i))).join('')}
+let gq=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.op button'),s=e.target.closest('.go2');
+if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');const d=b.closest('.gp'),g=d.querySelector('.go2');if(g)g.disabled=!d.querySelector('[aria-pressed=true]')}
+if(s){const d=s.closest('.gp'),j=+d.dataset.g,t=[...d.querySelectorAll('.op button')].map((x,i)=>x.getAttribute('aria-pressed')==='true'?Q[j].o[i].replace(/<wbr>/g,''):'').filter(Boolean),old=$('wish').value.trim();
+const add=t.filter(x=>!old.includes(x));$('wish').value=[old,...add].filter(Boolean).join('\n');gq=j;$('topic').value=Q[j].p.length?Q[j].p[0]:'';$('s3').checked=true;$('from').hidden=false;make();location.hash='';location.hash='write'}});
 // 内容ページ
 const DAY=`<div role="img" aria-label="同じ長さの授業がならぶ一日と、短い授業や2時間続きの授業を組み合わせた一日の図"><div class="rw">いま<div><i style="--f:1">授業</i><i style="--f:1">授業</i><i style="--f:1">授業</i><i style="--f:1">授業</i></div></div><div class="rw">たとえば<div><i style="--f:.75;--c:#ffd2a6">短い</i><i style="--f:2;--c:var(--or)">2時間続き</i><i style="--f:.75;--c:#ffd2a6">短い</i><i style="--f:.8;border-style:dashed"></i></div></div></div><small>図はイメージです。</small>`;
 function page(i){const r=R[i],t=T[i],hd=r.b==='#fff'?'#ff7361':r.b,m=who>=0&&W[who][1].includes(i),q=m?W[who][1]:R.map((_,x)=>x),nx=q[(q.indexOf(i)+1)%q.length];
@@ -307,26 +344,27 @@ $('pb').innerHTML=`<div style="--hd:${hd};--b:${hd};--len:${Math.max(2,t.n.lengt
 <div class="sec"><p class="big k">${t.s}</p><h2 class="lab">学校ですること</h2>${t.d.map((x,j)=>i===8&&!j?`<div class="do">${DAY}<p class="k">${x}</p></div>`:`<div class="do it"><svg viewBox="-3 -1 102 74" aria-hidden="true" stroke="#151515" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round">${I[PIC[i][j]]}</svg><p class="k">${x}</p></div>`).join('')}
 <p class="pg k">素案 ${t.p}ページをもとに、<wbr>やさしい言葉にしました。<wbr><a href="soan#${SL[i]}" target="_blank" rel="noopener">素案を見る<wbr>（別のタブでひらきます）</a></p></div>
 <section class="vo"><div class="sec"><h2>子どもたちの声</h2>${t.c.map(c=>`<p class="note k">${c}</p>`).join('')}<p class="pg">素案にのっている声です。</p>
-<div class="num"><b>${t.v}<small>%</small></b><p class="k">中学生の<wbr>373グループのうち、<wbr>「${t.k}」を<wbr>選んだ割合</p></div><p class="pg k">出典：四日市市教育委員会<wbr>「中学生ワークショップ報告」<wbr>3ページのグラフ<wbr>（複数選択）</p></div></section>
+<div class="num"><b>${t.v}<small>%</small></b><p class="k">中学生の<wbr>373グループのうち<wbr>「${t.k}」を<wbr>選んだ割合</p></div><p class="pg k">出典：四日市市教育委員会<wbr>「中学生ワークショップ報告」<wbr>3ページのグラフ<wbr>（複数選択）</p></div></section>
 ${t.g?`<div class="sec"><h2 class="lab">読んで気づいたこと</h2><p class="kz k">${t.g}</p></div>`:''}
 <section class="th"${t.g?'':' style="margin-top:0;border-top:0"'}><div class="sec"><h2>考えるヒント</h2><p class="k">${t.q}</p></div></section>
+${Q.some(g=>g.p.includes(i))?`<div class="sec"><h2 class="lab">まだ書かれていないこと</h2><div class="gl">${Q.map((g,j)=>g.p.includes(i)?gap(j):'').join('')}</div></div>`:''}
 <div class="sec go">${shut()?'':`<button class="pill" id="wr">「${t.n}」について意見を書く</button>`}<a class="pill w" href="#${SL[nx]}">つぎは「${T[nx].n}」</a><a class="pill w" href="#top">表紙にもどる</a></div></div>`;
-if($('wr'))$('wr').onclick=()=>{$('topic').value=i;make();location.hash='write'}}
+if($('wr'))$('wr').onclick=()=>{$('topic').value=i;gq=null;make();location.hash='write'}}
 // 意見文
 $('topic').innerHTML='<option value="">計画の全体について</option>'+T.map((t,i)=>`<option value="${i}">${t.n}（${t.t}）</option>`).join('');
 const SUB='第５次四日市市学校教育ビジョン（素案）に対する意見';
 function make(save=true){const t=$('topic').value,st=document.querySelector('[name=st]:checked'),w=$('why').value.trim(),h=$('wish').value.trim();
-const tx=`${SUB}\n\n住所：\n名前：\n\n【意見】\n${t===''?'計画の全体について':`「${T[t].t}」（${T[t].p}ページ）について`}、${st.value}\n\n${w||h?[w&&'理由：\n'+w,h&&'こうなったらうれしいです：\n'+h].filter(Boolean).join('\n\n'):'（質問に答えると、ここに文が入ります）'}`;
+const tx=`${SUB}\n\n住所：\n名前：\n\n【意見】\n${t===''?'計画の全体':`「${T[t].t}」（${T[t].p}ページ）`}${gq!==null?`の、${Q[gq].a}`:''}について、${st.value}\n\n${w||h?[w&&'理由：\n'+w,h&&'こうなったらうれしいです：\n'+h].filter(Boolean).join('\n\n'):'（質問に答えると、ここに文が入ります）'}`;
 $('out').textContent=tx;$('mail').href=`mailto:kyouikusoumu@city.yokkaichi.mie.jp?subject=${encodeURIComponent(SUB)}&body=${encodeURIComponent(tx.replace(/\n/g,'\r\n'))}`;
-if(save)try{localStorage.setItem('vision-draft',JSON.stringify({t,s:st.id,w:$('why').value,h:$('wish').value}))}catch(e){}return w||h}
+if(save)try{localStorage.setItem('vision-draft',JSON.stringify({t,s:st.id,w:$('why').value,h:$('wish').value,g:gq}))}catch(e){}return w||h}
 // 小・中・高校生をえらんだ人には、自分のことばの例を出す
 function hint(){const c=who===0;$('why').placeholder=c?'例：休み時間が短くて、ゆっくり休めません。':'例：うちの子は、休み時間が短くてつかれると言っています。'}
 const need=()=>{$('msg').textContent='理由か希望を、ひとことでも書いてください。';$('why').focus()};
-$('write').addEventListener('input',()=>make());
+$('write').addEventListener('input',e=>{if(e.target.id==='topic')gq=null;make()});
 $('copy').onclick=async()=>{if(!make())return need();try{await navigator.clipboard.writeText($('out').textContent);$('msg').textContent='コピーしました。住所と名前を書いて送ってください。'}catch(e){const r=document.createRange();r.selectNodeContents($('out'));getSelection().removeAllRanges();getSelection().addRange(r);$('msg').textContent='文を選びました。長押ししてコピーしてください。'}};
 $('mail').onclick=e=>{if(!make()){e.preventDefault();need()}else $('msg').textContent='メールが開かないときは、文をコピーして送ってください。'};
-$('clr').onclick=()=>{$('why').value=$('wish').value='';$('topic').value='';$('s1').checked=true;make(false);try{localStorage.removeItem('vision-draft')}catch(e){}$('msg').textContent='消しました。'};
-try{const d=JSON.parse(localStorage.getItem('vision-draft'));if(d){$('topic').value=d.t;if($(d.s))$(d.s).checked=true;$('why').value=d.w||'';$('wish').value=d.h||''}}catch(e){}
+$('clr').onclick=()=>{$('why').value=$('wish').value='';$('topic').value='';$('s1').checked=true;gq=null;$('from').hidden=true;make(false);try{localStorage.removeItem('vision-draft')}catch(e){}$('msg').textContent='消しました。'};
+try{const d=JSON.parse(localStorage.getItem('vision-draft'));if(d){$('topic').value=d.t;if($(d.s))$(d.s).checked=true;$('why').value=d.w||'';$('wish').value=d.h||'';if(Number.isInteger(d.g)&&Q[d.g])gq=d.g}}catch(e){}
 make(false);
 // 締切：2027年1月11日 午後5時15分（日本時間）。すぎたら自動で「終わりました」に変わる
 const END=Date.parse('2027-01-11T17:15:00+09:00'),day=t=>Math.floor((t+324e5)/864e5);
@@ -334,11 +372,11 @@ function shut(){return Date.now()>END}
 let was=null;
 function clock(){const z=shut(),left=day(END)-day(Date.now()),k=z+'|'+left;if(k===was)return;was=k;
 $('due').innerHTML=z?'<span>意見の募集は<br>終わりました</span>':left?`<span>1月11日（月）<br>午後5:15まで</span><span>あと<b>${left}</b>日</span>`:'<span>今日の<br>午後5:15まで</span>';
-$('now').textContent=z?'意見の募集は、終わりました。':'いま、みんなの意見を集めています。';$('closed').hidden=!z;$('open').hidden=z;$('both').hidden=z;$('koe').hidden=z;$('vp').hidden=z;if(z)$('fab').hidden=true;const w=$('wr');if(z&&w)w.remove()}
-clock();setInterval(clock,30000);document.addEventListener('visibilitychange',clock);
+$('now').textContent=z?'意見の募集は、終わりました。':'いま、みんなの意見を集めています。';$('closed').hidden=!z;$('open').hidden=z;$('both').hidden=z;$('koe').hidden=z;$('vp').hidden=z;if(z)$('fab').hidden=true;gaps();const w=$('wr');if(z&&w)w.remove()}
+gaps();clock();setInterval(clock,30000);document.addEventListener('visibilitychange',clock);
 // 「意見を書く」ボタン：表紙と意見らんが見えている間は出さない
-const seen={};const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.target.id]=e.isIntersecting);fab()});['top','koe','write','talk'].forEach(i=>io.observe($(i)));
-function fab(){$('askb').hidden=$('page').hidden&&seen.top!==false;$('fab').hidden=shut()||!$('page').hidden||seen.top!==false||seen.koe||seen.write||seen.talk}
+const seen={};const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.target.id]=e.isIntersecting);fab()});['top','koe','gap','write','talk'].forEach(i=>io.observe($(i)));
+function fab(){$('askb').hidden=$('page').hidden&&seen.top!==false;$('fab').hidden=shut()||!$('page').hidden||seen.top!==false||seen.koe||seen.gap||seen.write||seen.talk}
 // 画面の切りかえ
 let y=0;const TT=document.title;
 function route(){const h=location.hash.slice(1),i=SL.indexOf(h),wasHome=!$('home').hidden;
