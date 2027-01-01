@@ -305,7 +305,7 @@ const DAY=`<div role="img" aria-label="同じ長さの授業がならぶ一日�
 function page(i){const r=R[i],t=T[i],hd=r.b==='#fff'?'#ff7361':r.b,m=who>=0&&W[who][1].includes(i),q=m?W[who][1]:R.map((_,x)=>x),nx=q[(q.indexOf(i)+1)%q.length];
 $('pb').innerHTML=`<div style="--hd:${hd};--b:${hd};--len:${Math.max(2,t.n.length)}"><div class="ph"><div class="band"></div><div class="in"><a class="back nm" href="#top" style="color:${r.w?'#fff':'inherit'}">表紙にもどる</a><h1>${t.n}</h1><p class="say">${r.p}</p>${art(i)}</div></div>
 <div class="sec"><p class="big k">${t.s}</p><h2 class="lab">学校ですること</h2>${t.d.map((x,j)=>i===8&&!j?`<div class="do">${DAY}<p class="k">${x}</p></div>`:`<div class="do it"><svg viewBox="-3 -1 102 74" aria-hidden="true" stroke="#151515" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round">${I[PIC[i][j]]}</svg><p class="k">${x}</p></div>`).join('')}
-<p class="pg k">素案 ${t.p}ページをもとに、<wbr>やさしい言葉にしました。<wbr><a href="https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/files/dai5jisoan.pdf">素案を見る（PDF）</a></p></div>
+<p class="pg k">素案 ${t.p}ページをもとに、<wbr>やさしい言葉にしました。<wbr><a href="soan#${SL[i]}" target="_blank" rel="noopener">素案を見る<wbr>（別のタブでひらきます）</a></p></div>
 <section class="vo"><div class="sec"><h2>子どもたちの声</h2>${t.c.map(c=>`<p class="note k">${c}</p>`).join('')}<p class="pg">素案にのっている声です。</p>
 <div class="num"><b>${t.v}<small>%</small></b><p class="k">中学生の<wbr>373グループのうち、<wbr>「${t.k}」を<wbr>選んだ割合</p></div><p class="pg k">出典：四日市市教育委員会<wbr>「中学生ワークショップ報告」<wbr>3ページのグラフ<wbr>（複数選択）</p></div></section>
 ${t.g?`<div class="sec"><h2 class="lab">読んで気づいたこと</h2><p class="kz k">${t.g}</p></div>`:''}
