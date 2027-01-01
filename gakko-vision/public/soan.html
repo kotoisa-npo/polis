@@ -9,7 +9,7 @@
 @font-face{font-family:Zen;font-weight:900;font-display:swap;src:url(fonts/zen900.woff2) format('woff2')}
 :root{color-scheme:light;--ink:#151515;--hi:#ffe500}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px}
+html{scroll-padding-top:128px}
 body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.8 Zen,"Hiragino Sans",sans-serif;line-break:strict;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 p{margin:0}h1,h2,h3,h4{margin:0}a{color:inherit}
 :focus-visible{outline:4px solid #2b3fd6;outline-offset:3px}[hidden]{display:none!important}
@@ -20,7 +20,7 @@ h1{font:400 clamp(25px,7vw,38px)/1.35 Dela,"Hiragino Sans",sans-serif}
 .in{margin-top:10px;line-height:1.7}.in mark,blockquote mark{background:var(--hi);color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:2px 0}
 .src{font-size:14px;line-height:1.7;margin-top:10px}
 section{border:2.5px solid var(--ink);border-radius:14px;margin-top:24px;padding:0 16px 20px}
-.pn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 -16px;padding:10px 16px;border-bottom:2.5px solid var(--ink);font-size:15px}
+.pn{position:sticky;top:58px;z-index:2;background:#fff;border-radius:12px 12px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 -16px;padding:10px 16px;border-bottom:2.5px solid var(--ink);font-size:15px}
 .pn h2{font:900 18px/1.5 Zen,"Hiragino Sans",sans-serif}.pn a{padding:4px 0}
 .or,h3,h4{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 h3{font-size:17px;margin-top:20px;line-height:1.5}h4{font-size:16px;margin-top:16px;line-height:1.5}
