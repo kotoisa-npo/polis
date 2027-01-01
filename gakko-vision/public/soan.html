@@ -29,9 +29,9 @@ blockquote{margin:12px 0 0;font:500 17px/1.9 -apple-system,"Hiragino Sans","Noto
 .end{margin-top:26px;font-size:15px;line-height:1.8}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;border:2.5px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font-weight:900;font-size:17px;line-height:1.4;text-decoration:none}.pill.w{background:#fff;color:var(--ink)}
-</style></head><body>
+.nt{display:block;font-weight:500;font-size:13px;line-height:1.5}.pill:has(.nt){display:inline-block;text-align:center}</style></head><body>
 <header class="bar"><a href="https://www.kotoisa-npo.org/" target="_blank" rel="noopener" aria-label="Kotoisaの公式サイト（別のタブでひらきます）"><img src="logo.png" alt="Kotoisa" width="102" height="36"></a><a id="bk" href="./">やさしい説明にもどる</a></header>
-<main id="m"><noscript><p>このページを見るにはJavaScriptが必要です。<a href="https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/files/dai5jisoan.pdf">市のPDF</a>で素案を読めます。</p></noscript></main>
+<main id="m"><noscript><p>このページを見るにはJavaScriptが必要です。<a href="https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/files/dai5jisoan.pdf" target="_blank" rel="noopener">市のPDF（別のタブでひらきます）</a>で素案を読めます。</p></noscript></main>
 <script>
 {
 // 「素案を見る」の行き先。原文は soan.json をそのまま出す。黄色い線を引く場所だけ、ここで決める。
@@ -49,7 +49,7 @@ yutori:{"n":"ゆとり","t":"余白創出プロジェクト","p":"30〜31","ids"
 chiiki:{"n":"地域","t":"学びの場ネットワークプロジェクト","p":"32〜33","ids":[236,237,238,239,240,241,242,243,244,255],"m":{"236":["教室だけでなく、家庭や地域、まち全体を学びの場にします。","本プロジェクトでは、教室内の学びを基盤としながら、地域や関係機関と連携してまち全体へと学びの場を広げます。"],"239":["保護者や地域の人が参加する「学校運営協議会」を中心に、目標や課題を話し合う"],"241":["「四日市公害と環境未来館」などを使い、四日市だから学べることを学ぶ"],"242":[""],"243":["教室や校舎、ICTなどの学ぶ環境を整える"],"244":[""],"255":["子どもたちの声"]}}};
 const PDF='https://www.city.yokkaichi.lg.jp/www/contents/1796868891089/files/dai5jisoan.pdf',PG=3; // PDFの枚数＝印刷されたページ＋3
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const pdf=(n,x,c)=>{const a=el('a',c,x);a.href=PDF+(n?'#page='+(n+PG):'');a.target='_blank';a.rel='noopener';return a};
+const pdf=(n,x,c)=>{const a=el('a',c,x);a.append(el('small','nt','別のタブでひらきます'));a.href=PDF+(n?'#page='+(n+PG):'');a.target='_blank';a.rel='noopener';return a};
 let D;
 async function show(){const k=location.hash.slice(1),s=S[k],m=$('m');
  if(!s){m.replaceChildren(el('h1','','素案の原文'),el('p','in','見たい説明のページから、もう一度「素案を見る」をおしてください。'));const g=el('div','go'),b=el('a','pill','やさしい説明にもどる');b.href='./';g.append(b,pdf(0,'市のPDFを見る','pill w'));m.append(g);return}
